@@ -884,6 +884,8 @@
 
         call scatter_ncvar_3d(fields(i),localpet, dummy3, scatter2, mapping, ncid, id_var, nzp1_input)
 
+        error=nf90_get_att(ncid,id_var,'units',target_hist_units_3d_nzp1(i))
+        call netcdf_err(error, 'reading field units' )
         error=nf90_get_att(ncid,id_var,'long_name',target_hist_longname_3d_nzp1(i))
         call netcdf_err(error, 'reading field long_name' )
      enddo
